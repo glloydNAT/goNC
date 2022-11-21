@@ -58,11 +58,13 @@ func main() {
    verbose := flag.Bool("v", false, "verbose [use twice to be more verbose]")
    timeout := flag.Int("w", 0, "timeout for connects and final net reads")
    zeroIO := flag.Bool("z",false, "zero-I/O mode [used for scanning]")
+
    // options below are added in this version
    miscFuncBool := flag.Bool("misc", false, "invoke miscellaneous function")
    miscFuncString:= flag.String("mfunc", "", "invoke miscellaneous function <string>")
    runScriptsBool := flag.Bool("runScript",false,"run a builtin script")
    runScriptString := flag.String("script", "", "builtin script to run as <string>")
+   useConfig := flag.String("config","","run netcat from config file <script>")
 
   flag.Parse()
 
@@ -109,6 +111,6 @@ func main() {
 UseUnused(ip4,ip6,broadcastAddresses,shellCommand,execProgram,gateway,gatewayNum,
   delayInterval,listenMode,numericOnly,outputFile,localPort , quitDelay ,randomizePorts,
   localAddress ,enableTelnet ,udpMode ,verbose,timeout, zeroIO, miscFuncBool, miscFuncString,
-  runScriptsBool, runScriptString)
+  runScriptsBool, runScriptString, useConfig)
 
 }
