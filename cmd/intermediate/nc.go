@@ -8,12 +8,15 @@ import (
   "os"
 )
 
+// feature constants
+const DEBUG bool = true
 const GAPING_SECURITY_HOLE bool = false
 const HAVE_HELP bool = true
 const INET6 bool = true
 const TELNET bool = true
 
 
+ // helper functions
 func isFlagPassed(name string) bool {
     found := true
     flag.Visit(func(f *flag.Flag) {
@@ -28,15 +31,14 @@ func miscFuncUsage(){
   fmt.Println("miscellaneous function usage")
 }
 
-func UseUnused(vals ...interface{}) {}
+func UseUnused(vals ...interface{}){}
 
+// main function
 func main() {
 
-
-
-
-  // Commandline options/flags
+  // Commandline options/flags variables for binding by flag
     var displayHelp bool
+    var debugOn bool
 
     // options below are original to *Hobbit*'s' nc (v.1.1.0)
    ip4 := flag.Bool("4", true, "Use IPv4")
@@ -62,6 +64,7 @@ func main() {
    zeroIO := flag.Bool("z",false, "zero-I/O mode [used for scanning]")
 
    // options below are added in this version
+   flag.BoolVar(&debugOn,"d",false,"invoke debug mode")
    miscFuncBool := flag.Bool("misc", false, "invoke miscellaneous function")
    miscFuncString:= flag.String("mfunc", "", "invoke miscellaneous function <string>")
    runScriptsBool := flag.Bool("runScript",false,"run a builtin script")
@@ -69,6 +72,15 @@ func main() {
    useConfig := flag.String("config","","run netcat from config file <script>")
 
   flag.Parse()
+
+  if DEBUG {
+    if debugOn == true{
+    fmt.Println("Debug mode is on")
+    } else {
+      fmt.Println("Debug mode is off.")
+      UseUnused(ip4,ip6,broadcastAddresses,shellCommand,execProgram,gateway,gatewayNum,delayInterval,listenMode,numericOnly,outputFile,localPort , quitDelay ,randomizePorts,localAddress ,enableTelnet ,udpMode ,verbose,timeout, zeroIO, miscFuncBool, miscFuncString,runScriptsBool, runScriptString, useConfig)
+    }
+  }
 
   if HAVE_HELP {
     if displayHelp {
@@ -118,10 +130,4 @@ func main() {
 
 
 
-
-UseUnused(ip4,ip6,broadcastAddresses,shellCommand,execProgram,gateway,gatewayNum,
-  delayInterval,listenMode,numericOnly,outputFile,localPort , quitDelay ,randomizePorts,
-  localAddress ,enableTelnet ,udpMode ,verbose,timeout, zeroIO, miscFuncBool, miscFuncString,
-  runScriptsBool, runScriptString, useConfig)
-
-}
+} // main
