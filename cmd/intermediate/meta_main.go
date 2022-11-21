@@ -1,3 +1,5 @@
+// +build !GAPING_SECURITY_HOLE
+
 package main
 
 import (
@@ -6,6 +8,9 @@ import (
   "os"
 
 )
+
+const GAPING_SECURITY_HOLE bool = false
+
 
 func isFlagPassed(name string) bool {
     found := true
@@ -24,6 +29,9 @@ func miscFuncUsage(){
 func UseUnused(vals ...interface{}) {}
 
 func main() {
+
+
+
 
   // Commandline options/flags
     var displayHelp bool
@@ -100,6 +108,7 @@ func main() {
 
 UseUnused(ip4,ip6,broadcastAddresses,shellCommand,execProgram,gateway,gatewayNum,
   delayInterval,listenMode,numericOnly,outputFile,localPort , quitDelay ,randomizePorts,
-  localAddress ,enableTelnet ,udpMode ,verbose,timeout, zeroIO, miscFuncBool, miscFuncString)
+  localAddress ,enableTelnet ,udpMode ,verbose,timeout, zeroIO, miscFuncBool, miscFuncString,
+  runScriptsBool, runScriptString)
 
 }

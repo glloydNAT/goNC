@@ -356,7 +356,7 @@ int comparehosts (poop, hp)
   h_errno = 0;
 /* The DNS spec is officially case-insensitive, but for those times when you
    *really* wanna see any and all discrepancies, by all means define this. */
-#ifdef ANAL			
+#ifdef ANAL
   if (strcmp (poop->name, hp->h_name) != 0) {		/* case-sensitive */
 #else
   if (strcasecmp (poop->name, hp->h_name) != 0) {	/* normal */
@@ -822,7 +822,7 @@ newskt:
   rr = setsockopt(nnetfd, SOL_SOCKET, SO_RCVBUF, &o_rcvbuf, sizeof o_rcvbuf);
   rr = setsockopt(nnetfd, SOL_SOCKET, SO_SNDBUF, &o_sndbuf, sizeof o_sndbuf);
 #endif
-  
+
   /* fill in all the right sockaddr crud */
     lclend->sin_family = AF_INET;
 

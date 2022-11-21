@@ -160,7 +160,7 @@ SIGINFO
 SIGTSTP SIGTTOU SIGWINCH
 SPX?
 SYSV_TERMIO -- covered elsewhere, I hope
-TIOCEXT TIOCFLUSH TIOC[GS]WINSIZ 
+TIOCEXT TIOCFLUSH TIOC[GS]WINSIZ
 NEWINIT: something about init cleaning up dead login processes [telnet?]
 PARENT_DOES_UTMP, too  [telnet]
 VDISCARD
@@ -380,4 +380,3 @@ There's a BIG swamp lurking where network code of any sort lives.
 
 /* ================ */
 #endif /* GENERIC_H */
-
