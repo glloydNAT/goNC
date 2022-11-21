@@ -1,4 +1,4 @@
-// +build !GAPING_SECURITY_HOLE
+// +build GAPING_SECURITY_HOLE
 
 package main
 
@@ -9,14 +9,13 @@ import (
 
 )
 
-const GAPING_SECURITY_HOLE bool = false
-
+const GAPING_SECURITY_HOLE bool = true
 
 func isFlagPassed(name string) bool {
-    found := true
+    found := false
     flag.Visit(func(f *flag.Flag) {
         if f.Name == name {
-            found = false
+            found = true
         }
     })
     return found
@@ -58,7 +57,6 @@ func main() {
    verbose := flag.Bool("v", false, "verbose [use twice to be more verbose]")
    timeout := flag.Int("w", 0, "timeout for connects and final net reads")
    zeroIO := flag.Bool("z",false, "zero-I/O mode [used for scanning]")
-
    // options below are added in this version
    miscFuncBool := flag.Bool("misc", false, "invoke miscellaneous function")
    miscFuncString:= flag.String("mfunc", "", "invoke miscellaneous function <string>")
@@ -68,6 +66,12 @@ func main() {
 
   flag.Parse()
 
+  if *useConfig != "" {
+    fmt.Println("Loading config file <string>")
+
+
+  }
+
 
   if displayHelp {
     flag.Usage()
@@ -76,7 +80,11 @@ func main() {
 
 
 
-  if *miscFuncBool && *miscFuncString != ""{
+
+
+  if !*miscFuncBool && *miscFuncString !=""{
+        fmt.Println("Must use -misc flag first")
+  } else if *miscFuncBool && *miscFuncString != ""{
     if isFlagPassed("miscFuncString"){
         if *miscFuncString == "getSource" {
           fmt.Println("Copying source to local directory")
@@ -94,7 +102,8 @@ func main() {
   } else if *miscFuncBool && *miscFuncString == ""{
     fmt.Println(`No function name provided.  Follow the -misc flag with the -mfunc <string> flag,
       where <string> is the miscellaneous function name`)
-    }
+  }
+
 
     if *ip6 {
       fmt.Println("IPv6 addressing enabled")
