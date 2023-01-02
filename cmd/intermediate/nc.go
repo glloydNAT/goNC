@@ -70,7 +70,8 @@ func main() {
    runScriptsBool := flag.Bool("runScript",false,"run a builtin script")
    runScriptString := flag.String("script", "", "builtin script to run as <string>")
    useConfig := flag.String("config","","run netcat from config file <script>")
-
+   useUnixSockets := flag.Bool("U", false, "use unix sockets")
+  
   flag.Parse()
 
   if DEBUG {
@@ -78,7 +79,7 @@ func main() {
     fmt.Println("Debug mode is on")
     } else {
       fmt.Println("Debug mode is off.")
-      UseUnused(ip4,ip6,broadcastAddresses,shellCommand,execProgram,gateway,gatewayNum,delayInterval,listenMode,numericOnly,outputFile,localPort , quitDelay ,randomizePorts,localAddress ,enableTelnet ,udpMode ,verbose,timeout, zeroIO, miscFuncBool, miscFuncString,runScriptsBool, runScriptString, useConfig)
+      UseUnused(ip4,ip6,broadcastAddresses,shellCommand,execProgram,gateway,gatewayNum,delayInterval,listenMode,numericOnly,outputFile,localPort , quitDelay ,randomizePorts,localAddress ,enableTelnet ,udpMode ,verbose,timeout, zeroIO, miscFuncBool, miscFuncString,runScriptsBool, runScriptString, useConfig, useUnixSockets)
     }
   }
 
