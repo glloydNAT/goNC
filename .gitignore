@@ -1,1 +1,32 @@
+# macOS
 .DS_Store
+
+# Go binary builds and shared libraries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+/goNC
+/gonc
+/nc
+/intermediate
+/cmd/intermediate/nc
+/cmd/intermediate/intermediate
+bin/
+dist/
+
+# Go test, coverage, and profiling artifacts
+*.test
+*.out
+*.prof
+coverage.*
+
+# Go workspace files
+go.work
+go.work.sum
+
+# Source archives (explicitly permitted for go:embed and distribution)
+!internal/nc/*.tar.gz
+!internal/nc/*.tar.xz
+
