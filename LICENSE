@@ -1,0 +1,23 @@
+goNC — Go port of Hobbit's Netcat 1.10
+Original Netcat 1.10 by *Hobbit* <hobbit@avian.org>
+
+================================================================================
+Original Netcat 1.10 Notice (from NC 1.10 README / nc.1):
+
+Netcat is entirely my own creation, although plenty of other code was used as
+examples.  It is freely given away to the Internet community in the hope that
+it will be useful, with no restrictions except giving credit where it is due.
+No GPLs, Berkeley copyrights or any of that nonsense.  The author assumes NO
+responsibility for how anyone uses it.  If netcat makes you rich somehow and
+you're feeling generous, mail me a check.  If you are affiliated in any way
+with Microsoft Network, get a life.  Always ski in control.  Comments,
+questions, and patches to hobbit@avian.org.
+
+================================================================================
+goNC Port Terms:
+
+In keeping with Netcat 1.10, this Go port and its embedded Netcat 1.10 source
+archive (internal/nc/nc110.20180111.tar.xz) are freely given away with no
+restrictions except giving credit where it is due (crediting *Hobbit* for
+Netcat 1.10 and the goNC contributors for the Go port).  Provided as-is, with
+NO warranty and NO responsibility assumed for how anyone uses it.
